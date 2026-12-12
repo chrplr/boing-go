@@ -50,8 +50,9 @@ var (
 )
 
 func update() {
-	// Detect a fresh press of a start key — Space or Enter — (down this frame, up the last).
-	space := keyDown(sdl.SCANCODE_SPACE) || keyDown(sdl.SCANCODE_RETURN) || keyDown(sdl.SCANCODE_KP_ENTER)
+	// Detect a fresh press of a start key — Space, Enter or a gamepad face
+	// button — (down this frame, up the last).
+	space := keyDown(sdl.SCANCODE_SPACE) || keyDown(sdl.SCANCODE_RETURN) || keyDown(sdl.SCANCODE_KP_ENTER) || padButton()
 	spacePressed := space && !spaceDown
 	spaceDown = space
 
@@ -67,10 +68,10 @@ func update() {
 			state = StatePlay
 			game = NewGame(controls, assets, audio)
 		} else {
-			if numPlayers == 2 && keyDown(sdl.SCANCODE_UP) {
+			if numPlayers == 2 && (keyDown(sdl.SCANCODE_UP) || padUp()) {
 				audio.PlaySound("up", 1)
 				numPlayers = 1
-			} else if numPlayers == 1 && keyDown(sdl.SCANCODE_DOWN) {
+			} else if numPlayers == 1 && (keyDown(sdl.SCANCODE_DOWN) || padDown()) {
 				audio.PlaySound("down", 1)
 				numPlayers = 2
 			}

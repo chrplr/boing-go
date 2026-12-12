@@ -14,16 +14,18 @@ self-contained binary that needs no asset files at run time.
 
 ## Controls
 
-One or two players (Pong-style). Keyboard only.
+One or two players (Pong-style). Player 1 can use the keyboard or a gamepad; player 2 uses the keyboard.
 
-**Title screen:** press **Up** for one player or **Down** for two, then **Space** / **Enter** to start.
+**Title screen:** press **Up** for one player or **Down** for two (or the gamepad's d-pad / left stick), then **Space** / **Enter** (or gamepad **A** / **B**) to start.
 
-| Action   | Player 1 | Player 2 |
-|----------|----------|----------|
-| Bat up   | A or Up   | K |
-| Bat down | Z or Down | M |
+| Action   | Player 1 | Player 1 gamepad | Player 2 |
+|----------|----------|------------------|----------|
+| Bat up   | A or Up   | D-pad or left stick up | K |
+| Bat down | Z or Down | D-pad or left stick down | M |
 
-Press **Esc** to quit.
+Press **Esc** (or gamepad **Start**) to quit.
+
+The gamepad works in the browser too: press one of its buttons once so the browser makes it available to the page. In the browser, Esc and Start don't quit; close the tab instead.
 
 **Playing on a non-US keyboard?** The game reads *physical key positions* (US QWERTY layout), not the printed letters — so on an AZERTY or QWERTZ keyboard a labelled key may sit somewhere else. Find each key on the picture below and press the same spot on your own board.
 
